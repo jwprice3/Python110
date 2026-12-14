@@ -1,20 +1,29 @@
-# ------------------------------------------------------------------------------------------ #
-# Title: Assignment08
-# Desc: Presentation classes
-# Change Log: (Who, When, What)
-#   JP,11JUN24,Created Script
-# ------------------------------------------------------------------------------------------ #
+# ------------------------------------------------------------------------------- #
+# Title: Presentation Classes Module
+# # Description: A collection of presentation classes for managing the application
+# ChangeLog: (Who, When, What)
+# RRoot,1.5.2030,Created Script
+# ------------------------------------------------------------------------------- #
 
+try:
+    if __name__ == "__main__":
+        raise Exception("Please use the main.py file to start this application.")
+    else:
+        import data_classes as data
+except Exception as e:
+    print(e.__str__())
 
-import main1 
-import processing_classes
 
 class IO:
     """
     A collection of presentation layer functions that manage user input and output
 
     ChangeLog: (Who, When, What)
-    JP,11JUN24,Created function
+    RRoot,1.1.2030,Created Class
+    RRoot,1.2.2030,Added menu output and input functions
+    RRoot,1.3.2030,Added a function to display the data
+    RRoot,1.4.2030,Added a function to display custom error messages
+    RRoot,1.5.2030,Converted methods to use student objects instead of dictionaries
     """
     pass
 
@@ -22,8 +31,8 @@ class IO:
     def output_error_messages(message: str, error: Exception = None):
         """ This function displays the a custom error messages to the user
 
-        ChangeLog: (Who, When, What) 
-        JP,11JUN24,Created function
+        ChangeLog: (Who, When, What)
+        RRoot,1.3.2030,Created function
 
         :param message: string with message data to display
         :param error: Exception object with technical message to display
@@ -36,13 +45,12 @@ class IO:
             print("-- Technical Error Message -- ")
             print(error, error.__doc__, type(error), sep='\n')
 
-
     @staticmethod
     def output_menu(menu: str):
         """ This function displays the menu of choices to the user
 
         ChangeLog: (Who, When, What)
-        JP,11JUN24,Created function
+        RRoot,1.1.2030,Created function
 
         :return: None
         """
@@ -50,13 +58,12 @@ class IO:
         print(menu)
         print()
 
-
     @staticmethod
     def input_menu_choice():
         """ This function gets a menu choice from the user
 
         ChangeLog: (Who, When, What)
-        JP,11JUN24,Created function
+        RRoot,1.1.2030,Created function
 
         :return: string with the users choice
         """
@@ -70,102 +77,59 @@ class IO:
 
         return choice
 
-
     @staticmethod
-    def output_employee_data(employee_data: list):
-        """ This function displays employee data to the user
+    def output_letter_by_gpa(student_data: list):
+        """ This function displays the letter grades base on their GPA to the user
 
         ChangeLog: (Who, When, What)
-        JP,11JUN24,Created function
+        RRoot,1.1.2030,Created function
+        RRoot,1.2.2030,Converted code to use student objects instead of dictionaries
 
-        :param employee_data: list of employee object data to be displayed
+        :param student_data: list of student object data to be displayed
 
         :return: None
         """
-        message:str = ''
         print()
         print("-" * 50)
-        for employee in employee_data:
-            if employee.review_rating == 5:
-                message = " {} {} is rated as 5 (Leading)"
-            elif employee.review_rating == 4:
-                message = " {} {} is rated as 4 (Strong)"
-            elif employee.review_rating == 3:
-                message = " {} {} is rated as 3 (Solid)"
-            elif employee.review_rating == 2:
-                message = " {} {} is rated as 2 (Building)"
-            elif employee.review_rating == 1:
-                message = " {} {} is rated as 1 (Not Meeting Expectations"
+        for student in student_data:
+            if student.gpa >= 4.0:
+                message = " {} {} earned an A with a {:.2f} GPA"
+            elif student.gpa >= 3.0:
+                message = " {} {} earned a B with a {:.2f} GPA"
+            elif student.gpa >= 2.0:
+                message = " {} {} earned a C with a {:.2f} GPA"
+            elif student.gpa >= 1.0:
+                message = " {} {} earned a D with a {:.2f} GPA"
+            else:
+                message = " {} {}'s {:.2f} GPA was not a passing grade"
 
-            print(message.format(employee.first_name, employee.last_name, employee.review_date, employee.review_rating))
+            print(message.format(student.first_name, student.last_name, student.gpa))
         print("-" * 50)
         print()
-
 
     @staticmethod
-    def input_employee_data(employee_data: list, employee_type: object ):
+    def input_student_data(student_data: list):
         """ This function gets the first name, last name, and GPA from the user
 
         ChangeLog: (Who, When, What)
-        JP,11JUN24,Created function
+        RRoot,1.1.2030,Created function
+        RRoot,1.2.2030,Converted code to use student objects instead of dictionaries
 
-        :param employee_data: list of dictionary rows to be filled with input data
+        :param student_data: list of dictionary rows to be filled with input data
 
         :return: list
         """
 
         try:
             # Input the data
-            employee_object = employee_type()
-            employee_object.first_name = input("What is the employee's first name? ")
-            employee_object.last_name = input("What is the employee's last name? ")
-            employee_object.review_date = input("What is their review date? ")
-            employee_object.review_rating = int(input("What is their review rating? "))
-            employee_data.append(employee_object)
+            student = data.Student()
+            student.first_name = input("What is the student's first name? ")
+            student.last_name = input("What is the student's last name? ")
+            student.gpa = float(input("What is the student's GPA? "))
+            student_data.append(student)
 
         except ValueError as e:
             IO.output_error_messages("That value is not the correct type of data!", e)
         except Exception as e:
             IO.output_error_messages("There was a non-specific error!", e)
-
-        return employee_data
-
-
-# Beginning of the main body of this script
-#employees = FileProcessor.read_employee_data_from_file(file_name=FILE_NAME,
-                                                      # employee_data=employees,
-                                                      # employee_type=Employee)  # Note this is the class name (ignore the warning)
-
-# Repeat the follow tasks
-while True:
-    IO.output_menu(menu=MENU)
-
-    menu_choice = IO.input_menu_choice()
-
-    if menu_choice == "1":  # Display current data
-        try:
-            IO.output_employee_data(employee_data=employees)
-        except Exception as e:
-            IO.output_error_messages(e)
-        continue
-
-    elif menu_choice == "2":  # Get new data (and display the change)
-        try:
-            employees = IO.input_employee_data(employee_data=employees, employee_type=Employee)  # Note this is the class name (ignore the warning)
-            IO.output_employee_data(employee_data=employees)
-        except Exception as e:
-            IO.output_error_messages(e)
-        continue
-
-    elif menu_choice == "3":  # Save data in a file
-        try:
-            FileProcessor.write_employee_data_to_file(file_name=FILE_NAME, employee_data=employees)
-            print(f"Data was saved to the {FILE_NAME} file.")
-        except Exception as e:
-            IO.output_error_messages(e)
-        continue
-
-    elif menu_choice == "4":  # End the program
-        break  # out of the while loop
-
-print("Successfully imported presentation classes")
+        return student_data

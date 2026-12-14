@@ -1,98 +1,105 @@
-# ------------------------------------------------------------------------------------------ #
-# Title: named data classes
-# Desc: classes for People and employee
-# Change Log: (Who, When, What)
-#   JP,11JUN24,Created Script
-# ------------------------------------------------------------------------------------------ #
+# ------------------------------------------------------------------------------- #
+# Title: Data Classes Module
+# # Description: A collection of data classes for managing the application
+# ChangeLog: (Who, When, What)
+# RRoot,1.5.2030,Created Script
+# ------------------------------------------------------------------------------- #
+
+# Data -------------------------------------------- #
+FILE_NAME: str = 'MyLabData.json'
+
+MENU: str = '''
+---- Student GPAs ------------------------------
+  Select from the following menu:
+    1. Show current student data.
+    2. Enter new student data.
+    3. Save data to a file.
+    4. Exit the program.
+--------------------------------------------------
+'''
+
+students: list = []  # a table of student data
+
+menu_choice = ''
+
 
 class Person:
     """
     A class representing person data.
 
     Properties:
-    - first_name (str): The person's first name.
-    - last_name(str): The person's last name.
-
-    -:return first_name, last_name
+        first_name (str): The student's first name.
+        last_name (str): The student's last name.
 
     ChangeLog:
-    - JP, 11JUN24: Created the class.
+        - RRoot, 1.1.2030: Created the class.
     """
 
-    def __init__(self, first_name: str = "", last_name: str = ""):
+    def __init__(self, first_name: str = '', last_name: str = ''):
         self.first_name = first_name
         self.last_name = last_name
 
-    @property
+
+    @property  # (Use this decorator for the getter or accessor)
     def first_name(self):
-        return self.__first_name.title()
+        return self.__first_name.title()  # formatting code
 
     @first_name.setter
     def first_name(self, value: str):
-        if value.isalpha() or value == "":
+        if value.isalpha() or value == "":  # is character or empty string
             self.__first_name = value
         else:
-            raise ValueError("The first name should not contain numbers.")
+            raise ValueError("The last name should not contain numbers.")
+
 
     @property
     def last_name(self):
-        return self.__last_name.title()
+        return self.__last_name.title()  # formatting code
 
     @last_name.setter
     def last_name(self, value: str):
-        if value.isalpha() or value == "":
+        if value.isalpha() or value == "":  # is character or empty string
             self.__last_name = value
         else:
             raise ValueError("The last name should not contain numbers.")
 
+
     def __str__(self):
-        return f"{self.first_name},{self.last_name}"
+        return f'{self.first_name},{self.last_name}'
 
-class Employee(Person):
 
+# TODO 2: Cut and Paste the Student class into the data_classes.py code file
+class Student(Person):
     """
-    A class representing employee data.
+    A class representing student data.
 
     Properties:
-    - first_name (str): The person's first name.
-    - last_name(str): The person's last name.
-    - review_date (date): The data of the employee review.
-    - review_rating (int): The review rating of the employee's performance (1-5)
-    -:return string first_name, last_name_ review_date, review_rating
+        first_name (str): The student's first name.
+        last_name (str): The student's last name.
+        gpa (float): The gpa of the student.
 
-    ChangeLog:
-    - JP, 11JUN24: Created the class.
+    ChangeLog: (Who, When, What)
+    RRoot,1.1.2030,Created Class
+    RRoot,1.3.2030,Added properties and private attributes
+    RRoot,1.3.2030,Moved first_name and last_name into a parent class
     """
 
-    def __init__(self, first_name: str = "", last_name: str = "", review_date: str = "1900-01-01", review_rating: int = 3):
-        super(Person).__init__(first_name=first_name, last_name=last_name)
-        self.review_date = review_date
-        self.review_rating = review_rating
+    def __init__(self, first_name: str = '', last_name: str = '', gpa: float = 0.00):
+        super().__init__(first_name=first_name, last_name=last_name)
+        self.gpa = gpa
 
     @property
-    def review_date(self):
-        return self.__review_date
+    def gpa(self):
+        return self.__gpa
 
-    @review_date.setter
-    def review_date(self, value: str):
-        try:
-            date.fromisoformat(value)
-            self.__review_date = value
+    @gpa.setter
+    def gpa(self, value: float):
+        try:  # using a try block to capture when an input cannot be changed to a float
+            # self.__gpa = float(value)
+            self.__gpa = value
+
         except ValueError:
-            raise ValueError("Incorrect data format, should be YYYY-MM-DD")
-
-    @property
-    def review_rating(self):
-        return self.__review_rating
-
-    @review_rating.setter
-    def review_rating(self, value: str):
-        if value in (1, 2, 3, 4, 5):
-            self.__review_rating = value
-        else:
-            raise ValueError("Please choose only values 1 through 5")
+            raise ValueError("GPA must be a numeric value.")
 
     def __str__(self):
-        return f"{self.first_name},{self.last_name},{self.review_date},{self.__review_rating}"
-
-print("Successfully imported data classes")
+        return f'{self.first_name},{self.last_name},{self.gpa}'
