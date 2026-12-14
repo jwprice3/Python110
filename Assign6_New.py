@@ -1,0 +1,147 @@
+#----------------------------------------------------------------------------------------- #
+# Title: Assignment05
+# Desc: This assignment demonstrates using dictionaries, files, and exception handling
+# Change Log: (Who, When, What)
+#   JP,13MAT24,Created Script
+#   JP,16MAY24,Added Exception
+#   JP,21MAY24,Added Functions
+# ------------------------------------------------------------------------------------------ #
+import json
+import io as _io
+
+# Define the Data Constants
+MENU: str = '''
+---- Course Registration Program ----
+  Select from the following menu:  
+    1. Register a Student for a Course.
+    2. Show current data.  
+    3. Save data to a file.
+    4. Exit the program.
+----------------------------------------- 
+'''
+# Define the Data Constants
+FILE_NAME: str = "Enrollments.json"
+
+# Define the Data Variables and constants
+student_data: dict = {}  # one row of student data SHOULD NOT BE HERE
+students: list = []  # a table of student data
+json_data: str = '' #should not be here
+csv_data: str = '' #should not be here
+file = None #should not be here
+menu_choice: str  # Hold the choice made by the user.
+
+#define all funtions
+def output_menu(menu: str):
+    global MENU
+    print(MENU)
+
+def output_error_messages(message: str, error: Exception = None):
+    except FileNotFoundError as e:
+        print("JSON file must exist before running this script!\n")
+        print("-- Technical Error Message -- ")
+        print(e, e.__doc__, type(e), sep='\n')
+    except Exception as e:
+        print("There was a non-specific error!\n")
+        print("-- Technical Error Message -- ")
+        print(e, e.__doc__, type(e), sep='\n')
+
+output_error_messages()
+
+#Menuchoice1
+#Menuchoice2
+#Menuhcoice3
+#Menuchoice4
+'''
+while True:
+print("JSON file must exist before running this script!\n")
+        print("-- Technical Error Message -- ")
+        print(e, e.__doc__, type(e), sep='\n')
+    except Exception as e:
+        print("There was a nondef output_error_messages(message: str, error: Exception = None)
+    except FileNotFoundError as e:
+        p-specific error!\n")
+        print("-- Technical Error Message -- ")
+        print(e, e.__doc__, type(e), sep='\n')
+    
+def output_menu(menu: str)
+    global MENU
+    print(MENU)
+
+def input_menu_choice()
+def output_student_courses(student_data: list)
+    global csv_data
+    # Process the data to create and display a custom message
+        print("-" * 50)
+        print("\nCurrent registered students:")
+        print(csv_data)
+        print("-" * 50)
+
+def input_student_data(student_data: list):
+    student_first_name: str = ''  # Holds the first name of a student entered by the user.
+    student_last_name: str = ''  # Holds the last name of a student entered by the user.
+    course_name: str = ''  # Holds the name of a course entered by the user.
+    if menu_choice == "1":  # This will not work if it is an integer!
+        try:
+            # Check that the input does not include numbers
+            student_first_name = input("Enter the student's first name: ")
+            if not student_first_name.isalpha():
+                raise ValueError("The first name should not contain numbers.")
+            student_last_name = input("Enter the student's last name: ")
+            if not student_last_name.isalpha():
+                raise ValueError("The last name should not contain numbers.")
+
+        finally:
+            course_name = input("Please enter the name of the course: ")
+            csv_data += f"{student_first_name},{student_last_name},{course_name}\n"
+            student_data = {"FirstName": student_first_name,
+                            "LastName": student_last_name,
+                            "Course": course_name}
+        student_table.append(student_data)
+        print(f"You have registered {student_first_name} {student_last_name} for {course_name}.")
+
+
+def read_data_from_file(file_name: str, student_data: list):
+    global file
+    global students
+    try:
+        file = open(FILE_NAME, "r")
+        student_table = json.load(file)
+        for item in students:
+            print(f"FirstName: {item['FirstName']}, LastName: {item['LastName']}, Course: {item['Course']}")
+    except FileNotFoundError as e:
+        print("JSON file must exist before running this script!\n")
+        print("-- Technical Error Message -- ")
+        print(e, e.__doc__, type(e), sep='\n')
+    except Exception as e:
+        print("There was a non-specific error!\n")
+        print("-- Technical Error Message -- ")
+        print(e, e.__doc__, type(e), sep='\n')
+    try:
+        print("Prof. Justin will create a JSON for you..")
+        student_row1: dict = {"FirstName": "First Name", "LastName": "Last Name", "Course": "Course"}
+        student_table: list = [student_row1]
+        file = open("Enrollments.json", "w")
+        json.dump(student_table, file)
+    finally:
+        file.close()
+def write_data_to_file(file_name: str, student_data: list):
+    elif menu_choice == "3":
+        try:
+            file = open(FILE_NAME, "w")
+            json.dump(student_table, file)
+        except FileNotFoundError as e:
+            print("Text file must exist before running this script!\n")
+            print("-- Technical Error Message -- ")
+            print(e, e.__doc__, type(e), sep='\n')
+        except Exception as e:
+            print("There was a non-specific error!\n")
+            print("-- Technical Error Message -- ")
+            print(e, e.__doc__, type(e), sep='\n')
+        else:
+            file.close()
+            print("The following data was saved to file!")
+            # try to read data from json
+        finally:
+            print(student_table)
+        continue
+'''
